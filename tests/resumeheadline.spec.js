@@ -1,15 +1,14 @@
 import { test, expect } from "@playwright/test";
+import { waitForDebugger } from "node:inspector";
 
 
 test("Resume Headline Test", async ({ page }) => {
 
-    await page.goto("https://www.naukri.com/");
+    await page.goto("https://www.naukri.com/nlogin/login");
 
-    await page.locator("//a[@id='login_Layer']").click();
+    await page.locator("//input[@id='usernameField']").fill("tusharpotdar99@gmail.com");
 
-    await page.locator("//input[@placeholder='Enter your active Email ID / Username']").fill("tusharpotdar99@gmail.com");
-
-    await page.locator("//input[@placeholder='Enter your password']").fill("TushN@1999");
+    await page.locator("//input[@id='passwordField']").fill("TushN@1999");
 
     await page.locator("//button[normalize-space()='Login']").click();
 
@@ -17,11 +16,6 @@ test("Resume Headline Test", async ({ page }) => {
 
 
     await page.locator("//a[normalize-space()='View profile']").click();
-
-    // await page.getByRole("link", { name: "View profile" }).click();
-
-    await expect(page.locator(".widgetHead"))
-        .toBeVisible({ timeout: 10000 });
 
     await page.locator(".widgetHead")
         .filter({ hasText: "Resume headline" })
@@ -31,8 +25,6 @@ test("Resume Headline Test", async ({ page }) => {
     const resumeHeadline = await page.locator("//textarea[@id='resumeHeadlineTxt']").inputValue();
 
     await page.locator("//button[normalize-space()='Save']").click();
-
-    // await page.pause();
 
     const closeButton = page.locator(
         ".profileUpdatedProLayer .crossLayer .icon"
@@ -65,17 +57,26 @@ test("Resume Headline Test", async ({ page }) => {
 
     console.log(resumeHeadline);
 
-    // await page.locator("//div[@class='profileSummary']//div[@class='card']//div//span[@class='edit icon'][normalize-space()='editOneTheme']").click();
+    await page.evaluate(() => window.scrollBy(0, 2000));
 
-    await expect(page.locator(".card"))
-        .toBeVisible({ timeout: 10000 });
+    const profileSummaryCard = page
+        .locator(".card")
+        .filter({ hasText: "Profile summary" });
 
-    await page.locator('.card')
-        .filter({ hasText: 'Profile summary' })
-        .locator('.edit icon')
-        .click();
+    await expect(profileSummaryCard).toBeVisible();
 
-    const profileSummary = await page.locator("//textarea[@id='profileSummaryTxt']").inputValue();
+    // await profileSummaryCard.locator(".edit.icon").click();
+
+    const editSummaryBtn = page.locator("//span[@aria-label='Edit profile summary']");
+
+    await editSummaryBtn.scrollIntoViewIfNeeded();
+    await editSummaryBtn.click();
+
+    const profileSummaryTextArea = await page.locator("//textarea[@id='profileSummaryTxt']")
+
+    await expect(profileSummaryTextArea).toBeVisible();
+
+    const profileSummary = await profileSummaryTextArea.inputValue();
 
     console.log(profileSummary);
 
