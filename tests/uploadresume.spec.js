@@ -1,24 +1,22 @@
 const { test, expect } = require("@playwright/test");
+const path = require('path');
 
 
 
 test("Upload Resume Test", async ({ page }) => {
 
-    await page.goto("https://www.naukri.com/");
+    await page.goto("https://www.naukri.com/nlogin/login");
 
-    await page.locator("//a[@id='login_Layer']").click();
 
-    await page.locator("//input[@placeholder='Enter your active Email ID / Username']").fill("tusharpotdar99@gmail.com");
-
-    await page.locator("//input[@placeholder='Enter your password']").fill("TushN@1999");
-
+    await page.locator("//input[@id='usernameField']").fill("tusharpotdar99@gmail.com");
+    await page.locator("//input[@id='passwordField']").fill("TushN@1999");
     await page.locator("//button[normalize-space()='Login']").click();
+    await page.waitForLoadState("load");
 
     await page.locator("//a[normalize-space()='View profile']").click();
 
-    const path = require('path')
 
-    const filePath = path.join(__dirname, "../test-data/Tushar_Potdar_STE_CV_2026.pdf");
+    const filePath = path.join(__dirname, "../test-data/Tushar_Potdar_Resume_Nov_2026.pdf");
 
     await page.locator("(//input[@type='file'])[1]").setInputFiles(filePath);
 

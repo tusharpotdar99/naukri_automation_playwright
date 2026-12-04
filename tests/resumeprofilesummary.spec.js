@@ -1,6 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { TIMEOUT } from "node:dns";
-import { waitForDebugger } from "node:inspector";
 
 
 test("Resume Profile Summary Test", async ({ page }) => {
@@ -20,13 +18,13 @@ test("Resume Profile Summary Test", async ({ page }) => {
     await expect(editSummaryBtn).toBeVisible();
     await editSummaryBtn.click();
 
-    const profileSummaryTextArea = await page.locator("//textarea[@id='profileSummaryTxt']")
+    const profileSummaryTextArea = await page.locator("//textarea[@id='profileSummaryTxt']");
 
     const profileSummary = await profileSummaryTextArea.inputValue();
 
     console.log(profileSummary);
 
-    await page.locator("//button[normalize-space()='Save']").click()
+    await page.locator("//button[normalize-space()='Save']").click();
 
 
 })

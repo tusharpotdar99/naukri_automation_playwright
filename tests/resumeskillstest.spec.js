@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { waitForDebugger } from "node:inspector";
 
 
 test("Resume Skill Set Test", async ({ page }) => {
@@ -17,7 +16,7 @@ test("Resume Skill Set Test", async ({ page }) => {
 
     await page.locator("//a[normalize-space()='View profile']").click();
 
-    await page.locator("//div[@class='widgetHead typ-16Bold']//span[@class='edit icon'][normalize-space()='editOneTheme']").click()
+    await page.locator("//div[@class='widgetHead typ-16Bold']//span[@class='edit icon'][normalize-space()='editOneTheme']").click();
 
     await expect(page.locator(".chipsContainer .tagTxt").first()).toBeVisible();
 

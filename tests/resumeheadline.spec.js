@@ -40,7 +40,7 @@ test("Resume Headline Test", async ({ page }) => {
         console.log("Profile updated popup did not appear.");
     }
 
-    console.log(headline)
+    console.log(headline);
 
 
 })

@@ -37,7 +37,7 @@ export default defineConfig({
     // video: 'on' 'retry-with-video', 'retain-on-failure'
 
     launchOptions: {
-      slowMo: 1000,
+      slowMo: 800,
     },
   },
 
