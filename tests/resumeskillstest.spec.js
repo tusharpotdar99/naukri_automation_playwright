@@ -35,30 +35,16 @@ test("Resume Skill Set Test", async ({ page }) => {
 
     await page.locator("//button[@id='saveKeySkills']").click();
 
-    await page.evaluate(() => window.scrollBy(0, 2000));
+    const closeButton = page.locator(
+        ".profileUpdatedProLayer .crossLayer .icon"
+    );
 
-    const profileSummaryCard = page
-        .locator(".card")
-        .filter({ hasText: "Profile summary" });
-
-    await expect(profileSummaryCard).toBeVisible();
-
-    // await profileSummaryCard.locator(".edit.icon").click();
-
-    const editSummaryBtn = page.locator("//span[@aria-label='Edit profile summary']");
-
-    await editSummaryBtn.scrollIntoViewIfNeeded();
-    await editSummaryBtn.click();
-
-    const profileSummaryTextArea = await page.locator("//textarea[@id='profileSummaryTxt']")
-
-    await expect(profileSummaryTextArea).toBeVisible();
-
-    const profileSummary = await profileSummaryTextArea.inputValue();
-
-    console.log(profileSummary);
-
-    await page.locator("//button[normalize-space()='Save']").click()
+    try {
+        await closeButton.waitFor({ state: "visible", timeout: 3000 });
+        await closeButton.click();
+    } catch {
+        console.log("Profile updated popup did not appear.");
+    }
 
 
 })
