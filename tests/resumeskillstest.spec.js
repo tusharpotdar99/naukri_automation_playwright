@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { waitForDebugger } from "node:inspector";
 
 
-test("Resume Headline Test", async ({ page }) => {
+test("Resume Skill Set Test", async ({ page }) => {
 
     await page.goto("https://www.naukri.com/nlogin/login");
 

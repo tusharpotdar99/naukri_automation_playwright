@@ -3,7 +3,7 @@ import { TIMEOUT } from "node:dns";
 import { waitForDebugger } from "node:inspector";
 
 
-test("Resume Headline Test", async ({ page }) => {
+test("Resume Profile Summary Test", async ({ page }) => {
 
     await page.goto("https://www.naukri.com/nlogin/login");
 
