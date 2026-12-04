@@ -22,7 +22,9 @@ test("Upload Resume Test", async ({ page }) => {
 
     await page.locator("(//input[@type='file'])[1]").setInputFiles(filePath);
 
-    await expect(page.locator("//p[@class='head']")).toBeVisible();
+    // await expect(page.locator("//p[@class='head']")).toBeVisible();
+
+    await expect(page.locator("//p[text()='Success']")).toBeVisible();
 
     await expect(page.locator("//p[@class='head']")).toContainText('Success');
 
