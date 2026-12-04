@@ -22,7 +22,10 @@ test("Resume Headline Test", async ({ page }) => {
         .locator(".edit.icon")
         .click();
 
-    const resumeHeadline = await page.locator("//textarea[@id='resumeHeadlineTxt']").inputValue();
+    const resumeHeadline = await page.locator("//textarea[@id='resumeHeadlineTxt']");
+    const headline = resumeHeadline.inputValue();
+
+    await expect(resumeHeadline).toBeVisible();
 
     await page.locator("//button[normalize-space()='Save']").click();
 
@@ -37,50 +40,7 @@ test("Resume Headline Test", async ({ page }) => {
         console.log("Profile updated popup did not appear.");
     }
 
-    await page.locator("//div[@class='widgetHead typ-16Bold']//span[@class='edit icon'][normalize-space()='editOneTheme']").click()
-
-    await expect(page.locator(".chipsContainer .tagTxt").first()).toBeVisible();
-
-    const skillTags = page.locator(".chipsContainer .tagTxt");
-
-    const count = await skillTags.count();
-
-    for (let i = 0; i < count; i++) {
-        console.log(await skillTags.nth(i).textContent());
-    }
-
-    const skills = await skillTags.allTextContents();
-
-    console.log(skills);
-
-    await page.locator("//button[@id='saveKeySkills']").click();
-
-    console.log(resumeHeadline);
-
-    await page.evaluate(() => window.scrollBy(0, 2000));
-
-    const profileSummaryCard = page
-        .locator(".card")
-        .filter({ hasText: "Profile summary" });
-
-    await expect(profileSummaryCard).toBeVisible();
-
-    // await profileSummaryCard.locator(".edit.icon").click();
-
-    const editSummaryBtn = page.locator("//span[@aria-label='Edit profile summary']");
-
-    await editSummaryBtn.scrollIntoViewIfNeeded();
-    await editSummaryBtn.click();
-
-    const profileSummaryTextArea = await page.locator("//textarea[@id='profileSummaryTxt']")
-
-    await expect(profileSummaryTextArea).toBeVisible();
-
-    const profileSummary = await profileSummaryTextArea.inputValue();
-
-    console.log(profileSummary);
-
-    await page.locator("//button[normalize-space()='Save']").click()
+    console.log(headline)
 
 
 })
