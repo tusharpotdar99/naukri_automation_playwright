@@ -2,10 +2,8 @@ name: Naukri Daily Resume Upload
 
 on:
   schedule:
-    # UTC 04:00 mhanje IST 09:30 AM (UTC + 5:30)
-    # Schedule badlaycha aslyas ha cron time change kara
     - cron: "0 4 * * *"
-  workflow_dispatch: # GitHub varun kadhihi manual run karnyasathi button
+  workflow_dispatch:
 
 jobs:
   upload-resume:
@@ -31,7 +29,7 @@ jobs:
           NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
         run: npx playwright test
 
-      - name: Upload Failure Screenshots & Video
+      - name: Upload Failure Screenshots
         if: failure()
         uses: actions/upload-artifact@v4
         with:
