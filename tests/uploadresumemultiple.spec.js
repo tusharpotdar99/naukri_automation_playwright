@@ -53,6 +53,7 @@ test("Upload Resume Multiple Times", async ({ page }) => {
         await expect(successHead).toBeHidden({ timeout: 10000 });
 
     }
+    await page.screenshot({ path: 'test-results/uploaded-resume-proof.png', fullPage: true });
 
 
 })
