@@ -2,7 +2,8 @@ name: Naukri Daily Resume Upload
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    # UTC 04:00 = IST 09:30 AM
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 jobs:
@@ -15,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: '20'
 
       - name: Install dependencies
         run: npm ci
@@ -23,13 +24,13 @@ jobs:
       - name: Install Chromium Browser
         run: npx playwright install chromium --with-deps
 
-      - name: Run Naukri Resume Script
+      - name: Run Resume Upload Script
         env:
           NAUKRI_EMAIL: ${{ secrets.NAUKRI_EMAIL }}
           NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
-        run: npx playwright test
+        run: npx playwright test tests/uploadresumemultiple.spec.js
 
-      - name: Upload Failure Screenshots
+      - name: Upload Failure Artifacts
         if: failure()
         uses: actions/upload-artifact@v4
         with:
