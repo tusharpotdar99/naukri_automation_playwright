@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const path = require('path');
+import path, { dirname } from 'path';
 
 
 

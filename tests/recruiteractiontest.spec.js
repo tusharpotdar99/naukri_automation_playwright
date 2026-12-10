@@ -1,5 +1,5 @@
-const { test, expect } = require('@playwright/test');
-const { waitForDebugger } = require('node:inspector');
+import { test, expect } from '@playwright/test';
+import { waitForDebugger } from 'node:inspector';
 
 test("Recruiter Action Check test", async ({ page }) => {
 
