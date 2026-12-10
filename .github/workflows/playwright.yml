@@ -29,7 +29,20 @@ jobs:
           npm --version
           node -p "require('./package.json').type"
           grep -RIn "require(" tests playwright.config.js || true
-          npx playwright --versionF
+          npx playwright --version
+      - name: Inspect Test Files
+        run: |
+          echo "Package configuration:"
+          cat package.json
+
+          echo "Test file imports:"
+          head -20 tests/uploadresumemultiple.spec.js
+
+          echo "Playwright configuration:"
+          head -30 playwright.config.js
+
+          echo "All JavaScript test files:"
+          find tests -type f
 
       - name: Install Chromium Browser
         run: npx playwright install chromium --with-deps
