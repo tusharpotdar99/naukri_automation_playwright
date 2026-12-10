@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
-
+require('dotenv').config({ quiet: true });
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -15,7 +15,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -30,14 +30,15 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    headless: false,
-    trace: 'on', //'on-first-retry',
-    screenshot: 'on',
+    headless: process.env.CI ? true : false,
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    trace: 'retain-on-failure', //'on-first-retry',
+    screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     // video: 'on' 'retry-with-video', 'retain-on-failure'
 
     launchOptions: {
-      slowMo: 800,
+      slowMo: process.env.CI ? 0 : 800,
     },
   },
 

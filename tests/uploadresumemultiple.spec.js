@@ -1,27 +1,41 @@
+import dotenv from 'dotenv';
 const { test, expect } = require("@playwright/test");
 const path = require('path');
+import { fileURLToPath } from 'url';
 
-
+dotenv.config({ quiet: true });
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 test("Upload Resume Multiple Times", async ({ page }) => {
 
     test.setTimeout(90_000);
-    await page.goto("https://www.naukri.com/nlogin/login");
+
+    const email = process.env.NAUKRI_EMAIL;
+    const password = process.env.NAUKRI_PASSWORD;
+
+    if (!email || !password) {
+        throw new Error("NAUKRI_EMAIL or NAUKRI_PASSWORD environment variables are missing!");
+    }
 
 
-    await page.locator("//input[@id='usernameField']").fill("tusharpotdar99@gmail.com");
-    await page.locator("//input[@id='passwordField']").fill("TushN@1999");
+    await page.goto("https://www.naukri.com/nlogin/login", { waitUntil: "domcontentloaded" });
+
+
+    await page.locator("//input[@id='usernameField']").fill(email);
+    await page.locator("//input[@id='passwordField']").fill(password);
     await page.locator("//button[normalize-space()='Login']").click();
-    await page.waitForLoadState("load");
-    await page.locator("//a[normalize-space()='View profile']").click();
 
+    const viewProfileBtn = page.locator("//a[normalize-space()='View profile']");
+    await viewProfileBtn.waitFor({ state: "visible", timeout: 30000 });
+    await viewProfileBtn.click();
 
     const filePath = path.join(__dirname, "../test-data/Tushar_Potdar_Resume_Nov_2026.pdf");
     const fileInput = page.locator("(//input[@type='file'])[1]");
     const successHead = page.locator("//p[@class='head']");
     const successMsg = page.locator("//p[@class='msg']");
 
-    const uploadCount = 3;
+    const uploadCount = process.env.CI ? 5 : 5;
 
     for (let i = 1; i <= uploadCount; i++) {
 

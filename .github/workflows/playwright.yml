@@ -1,0 +1,39 @@
+name: Naukri Daily Resume Upload
+
+on:
+  schedule:
+    # UTC 04:00 mhanje IST 09:30 AM (UTC + 5:30)
+    # Schedule badlaycha aslyas ha cron time change kara
+    - cron: "0 4 * * *"
+  workflow_dispatch: # GitHub varun kadhihi manual run karnyasathi button
+
+jobs:
+  upload-resume:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium Browser
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Naukri Resume Script
+        env:
+          NAUKRI_EMAIL: ${{ secrets.NAUKRI_EMAIL }}
+          NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
+        run: npx playwright test
+
+      - name: Upload Failure Screenshots & Video
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: test-results/

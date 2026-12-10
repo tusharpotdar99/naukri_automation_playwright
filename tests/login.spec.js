@@ -22,5 +22,6 @@ test("login test", async ({ page }) => {
     const userName = await page.locator("//div[@class='info__heading']").textContent();
 
     await expect(userName).toContain("Tushar Potdar");
+
 })
 
