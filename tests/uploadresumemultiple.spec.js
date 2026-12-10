@@ -1,11 +1,11 @@
 import dotenv from 'dotenv';
 import { test, expect } from "@playwright/test";
-import path, { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 dotenv.config({ quiet: true });
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = path.dirname(__filename);
 
 test("Upload Resume Multiple Times", async ({ page }) => {
 
