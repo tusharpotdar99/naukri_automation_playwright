@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
-const { test, expect } = require("@playwright/test");
-const path = require('path');
+import { test, expect } from "@playwright/test";
+import path from 'path';
 import { fileURLToPath } from 'url';
 
 dotenv.config({ quiet: true });
