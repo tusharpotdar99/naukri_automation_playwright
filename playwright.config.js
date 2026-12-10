@@ -1,7 +1,8 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
-require('dotenv').config({ quiet: true });
-/**
+import dotenv from 'dotenv';
+
+dotenv.config({ quiet: true });/**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
