@@ -24,6 +24,11 @@ test("Upload Resume Multiple Times", async ({ page }) => {
     await page.waitForTimeout(2000);
     await page.keyboard.press('Escape');
 
+    const closePopup = page.locator("span.crossIcon, button.close, div[class*='cross'], .ni-gnb-icn-cross").first();
+    if (await closePopup.isVisible()) {
+        await closePopup.click();
+    }
+
 
     await page.locator("//input[@id='usernameField']").fill(email);
     await page.locator("//input[@id='passwordField']").fill(password);
