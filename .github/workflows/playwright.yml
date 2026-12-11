@@ -8,7 +8,7 @@ on:
 
 jobs:
   upload-resume:
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
