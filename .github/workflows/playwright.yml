@@ -19,30 +19,7 @@ jobs:
           node-version: "20"
 
       - name: Install dependencies
-        run:
-          npm ci
-
-          # ADD THIS DEBUGGING STEP
-      - name: Debug Playwright Configuration
-        run: |
-          node --version
-          npm --version
-          node -p "require('./package.json').type"
-          grep -RIn "require(" tests playwright.config.js || true
-          npx playwright --version
-      - name: Inspect Test Files
-        run: |
-          echo "Package configuration:"
-          cat package.json
-
-          echo "Test file imports:"
-          head -20 tests/uploadresumemultiple.spec.js
-
-          echo "Playwright configuration:"
-          head -30 playwright.config.js
-
-          echo "All JavaScript test files:"
-          find tests -type f
+        run: npm ci
 
       - name: Install Chromium Browser
         run: npx playwright install chromium
