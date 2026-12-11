@@ -21,6 +21,9 @@ test("Upload Resume Multiple Times", async ({ page }) => {
 
     await page.goto("https://www.naukri.com/nlogin/login", { waitUntil: "domcontentloaded" });
 
+    await page.waitForTimeout(2000);
+    await page.keyboard.press('Escape');
+
 
     await page.locator("//input[@id='usernameField']").fill(email);
     await page.locator("//input[@id='passwordField']").fill(password);
