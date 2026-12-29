@@ -33,7 +33,9 @@ test('Upload Resume Multiple Times', async ({ page }) => {
     });
 
     // 3. Navigate & log in using resilient locators
-    await page.goto('https://www.naukri.com/nlogin/login', { waitUntil: 'domcontentloaded' });
+    // await page.goto('https://www.naukri.com/nlogin/login', { waitUntil: 'domcontentloaded' });
+    await page.goto('https://www.naukri.com/nlogin/login');
+
 
     const emailInput = page.locator('#usernameField');
     await expect(emailInput).toBeVisible({ timeout: 30_000 });
