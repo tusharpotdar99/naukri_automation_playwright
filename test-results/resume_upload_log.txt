@@ -1,3 +1,2 @@
-[02 Jan 2027 14:17 IST] FAILED | Resume_upload_02Jan2027_14_17.png | locator.waitFor: Test timeout of 30000ms exceeded. Call log: [2m - waiting for locator('input#attachCV, input[type=\'fi
-[02 Jan 2027 14:18 IST] FAILED | Resume_upload_02Jan2027_14_18.png | locator.waitFor: Test timeout of 30000ms exceeded. Call log: [2m - waiting for locator('input#attachCV, input[type=\'fi
-[02 Jan 2027 14:18 IST] FAILED | Resume_upload_02Jan2027_14_18.png | locator.waitFor: Test ended. Call log: [2m - waiting for locator('input#attachCV, input[type=\'file\']').first()[22m 
+[02 Jan 2027 14:22 IST] FAILED | Resume_upload_02Jan2027_14_22.png | locator.setInputFiles: Test timeout of 30000ms exceeded. Call log: [2m - waiting for locator('input#attachCV, input[typ
+[02 Jan 2027 14:22 IST] FAILED | Resume_upload_02Jan2027_14_22.png | locator.setInputFiles: Test ended. Call log: [2m - waiting for locator('input#attachCV, input[type=\'file\']').first()
