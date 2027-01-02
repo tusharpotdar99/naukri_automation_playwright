@@ -71,7 +71,6 @@ test('Upload Resume Once', async ({ page }) => {
 
         // 3. Upload resume once
         const fileInput = page.locator("input#attachCV, input[type='file']").first();
-        await fileInput.waitFor({ state: 'attached', timeout: 30_000 });
         await fileInput.setInputFiles(resumePath);
 
         await expect(page.getByText(/Resume has been successfully uploaded/i)).toBeVisible({ timeout: 25_000 });
