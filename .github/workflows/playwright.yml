@@ -2,8 +2,12 @@ name: Naukri Daily Resume Upload
 
 on:
   schedule:
-    - cron: "0 4 * * *" # 9:30 AM IST daily
-  workflow_dispatch:
+    # Runs daily at 04:00 UTC = 09:30 AM IST
+    - cron: "0 4 * * *"
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+permissions:
+  contents: write # Required to push updated resume_upload_log.txt back to the repo
 
 jobs:
   upload-resume:
@@ -23,25 +27,32 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Chromium
-        run: npx playwright install chromium
-
-      - name: Run Naukri resume upload test
+      - name: Run Playwright resume upload
         env:
           NAUKRI_EMAIL: ${{ secrets.NAUKRI_EMAIL }}
           NAUKRI_PASSWORD: ${{ secrets.NAUKRI_PASSWORD }}
-          UPLOAD_COUNT: "5"
-          CI: "true"
         run: npx playwright test tests/resumeupdate.spec.js
 
-      - name: Upload proof screenshot and traces
+      - name: Upload test results & screenshot artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: naukri-upload-proof
-          path: |
-            test-results/uploaded-resume-proof.png
-            test-results/**/*.png
-            test-results/**/trace.zip
-          if-no-files-found: warn
-          retention-days: 7
+          path: test-results/
+          retention-days: 14
+
+      - name: Commit and push resume_upload_log.txt
+        if: always()
+        shell: bash
+        run: |
+          if [ -f test-results/resume_upload_log.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f test-results/resume_upload_log.txt
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update Naukri resume upload log [skip ci]"
+              git push
+            else
+              echo "No new changes in resume_upload_log.txt"
+            fi
+          fi
