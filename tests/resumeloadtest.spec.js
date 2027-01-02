@@ -59,6 +59,20 @@ function appendUploadLog(logFilePath, { logStamp, status, resumeName, screenshot
     fs.appendFileSync(logFilePath, line, 'utf8');
 }
 
+async function dismissPopups(page) {
+    await page.keyboard.press('Escape').catch(() => { });
+    const buttons = page.locator(
+        'span.crossIcon, .crossIcon, button.close, .ni-gnb-icn-cross, [aria-label*="close" i]'
+    );
+    const count = await buttons.count();
+    for (let i = 0; i < count; i++) {
+        const btn = buttons.nth(i);
+        if (await btn.isVisible().catch(() => false)) {
+            await btn.click({ timeout: 2000 }).catch(() => { });
+        }
+    }
+}
+
 test('Upload Resume Once', async ({ page }) => {
     test.setTimeout(120_000);
 
@@ -112,8 +126,12 @@ test('Upload Resume Once', async ({ page }) => {
         await page.getByRole('button', { name: 'Login', exact: true }).click();
 
         const viewProfileLink = page.getByRole('link', { name: /view profile/i });
-        await expect(viewProfileLink).toBeVisible({ timeout: 30_000 });
-        await viewProfileLink.click();
+        if (await viewProfileLink.isVisible({ timeout: 10_000 }).catch(() => false)) {
+            await viewProfileLink.click();
+        } else {
+            await page.goto('https://www.naukri.com/mnjuser/profile', { waitUntil: 'domcontentloaded' });
+        }
+        await dismissPopups(page);
 
         const fileInput = page.locator("input[type='file']").first();
         await expect(fileInput).toBeAttached({ timeout: 30_000 });
